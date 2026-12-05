@@ -2048,6 +2048,31 @@
     .bp-summary{display:grid;gap:9px;margin:14px 0}.bp-summary-row{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:11px 12px;background:#f8fafc;border:1px solid var(--border-light);border-radius:12px}.bp-summary-check{width:28px;height:28px;border-radius:9px;background:#e8f7ee;color:#1f9d55;display:grid;place-items:center;font-weight:900}.bp-summary-row div:last-child{font-size:13px;line-height:1.7;font-weight:750;color:#334155}
     @media(max-width:600px){.bp-hero{padding:18px 16px;border-radius:17px}.bp-hero h3{font-size:20px}.bp-step{padding:15px 14px;border-radius:16px}.bp-step-head{grid-template-columns:38px 1fr;gap:10px}.bp-n{width:38px;height:38px;border-radius:11px}.bp-step h4{font-size:16px}.bp-photo{border-radius:13px}.bp-photo img{width:100%;height:auto;object-fit:contain}}
 
+
+    /* 稼働報酬ガイド。本ページの見た目だけを変更する。 */
+    #rewardGuideScreen .rw-card{padding:clamp(14px,3.5vw,28px);margin:14px 0;border:1px solid #dce7dd;border-radius:17px;background:#fff}
+    #rewardGuideScreen .rw-card h3{font-size:clamp(18px,4vw,26px);margin:0 0 10px;color:#173427}
+    #rewardGuideScreen .rw-card p{font-size:clamp(14px,3.3vw,17px);margin:9px 0;line-height:1.6}
+    #rewardGuideScreen .rw-runs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;list-style:none;padding:0;margin:10px 0 14px}
+    #rewardGuideScreen .rw-runs li{text-align:center;background:#e7f6ea;color:#145b36;border-radius:9px;font-size:clamp(11px,2.9vw,15px);padding:5px 1px;font-weight:750;overflow-wrap:anywhere}
+    #rewardGuideScreen .rw-runs li:last-child{background:#eeeafd;color:#50417d}
+    #rewardGuideScreen .rw-runs small{display:block;font-size:.87em}
+    #rewardGuideScreen .rw-callout{padding:11px 13px;background:#fff2d1;color:#654916;border-radius:10px;margin-top:12px}
+    #rewardGuideScreen .rw-callout ul{padding-left:21px;margin:6px 0 0}
+    #rewardGuideScreen .rw-callout li{font-size:clamp(14px,3.3vw,17px);margin:2px 0}
+    #rewardGuideScreen .rw-example{display:grid;gap:5px;list-style:none;margin:8px 0 12px;padding:0}
+    #rewardGuideScreen .rw-example li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;background:#f1f3f2;border-radius:8px;padding:7px 10px;font-size:clamp(13px,3.2vw,16px)}
+    #rewardGuideScreen .rw-example li.rw-count{background:#e7f6ea;color:#145b36}
+    #rewardGuideScreen .rw-example b{display:block;font-variant-numeric:tabular-nums}
+    #rewardGuideScreen .rw-example span:last-child{font-weight:750;white-space:nowrap}
+    #rewardGuideScreen .rw-total{background:#145b36;color:#fff;border-radius:9px;padding:9px 12px;font-weight:800}
+    #rewardGuideScreen .rw-piece .rw-total{background:#50417d}
+    #rewardGuideScreen .rw-piece li{background:#eeeafd;color:#50417d}
+    #rewardGuideScreen details{padding:5px 0;border-top:1px solid #dce7dd;margin-top:12px}
+    #rewardGuideScreen summary{cursor:pointer;font-weight:750;color:#145b36;padding:10px 0;min-height:44px;font-size:clamp(15px,3.5vw,18px)}
+    #rewardGuideScreen summary:focus-visible,.rw-entry:focus-visible{outline:3px solid #1f7035;outline-offset:3px}
+    #rewardGuideScreen .rw-note{color:#47594e}
+    .rw-entry{width:100%;text-align:left;font:inherit}
   </style>
 </head>
 <body>
@@ -2071,6 +2096,7 @@
       <div class="toc-list">
         <button class="toc-item" data-toc-screen="banned" onclick="tocGo('banned')"><span>禁止文言</span><span class="toc-arrow">›</span></button>
         <button class="toc-item" data-toc-screen="reportguide" onclick="tocGo('reportguide')"><span>開始報告・終了報告について</span><span class="toc-arrow">›</span></button>
+        <button class="toc-item" type="button" data-toc-screen="rewardGuide" onclick="tocGo('rewardGuide')"><span>稼働報酬について</span><span class="toc-arrow">›</span></button>
         <button class="toc-item" data-toc-screen="bannedpass" onclick="tocGo('bannedpass')"><span>禁止物件の通過報告について</span><span class="toc-arrow">›</span></button>
         <button class="toc-item" data-toc-screen="postingcautions" onclick="tocGo('postingcautions')"><span>投函する際の注意点</span><span class="toc-arrow">›</span></button>
         <button class="toc-item" data-toc-screen="areaaddress" onclick="tocGo('areaaddress')"><span>エリアと番地の把握</span><span class="toc-arrow">›</span></button>
@@ -2184,6 +2210,12 @@
               </div>
               <div class="portal-arrow">›</div>
             </div>
+
+            <button type="button" class="portal-card rw-entry" onclick="goToScreen('rewardGuide')">
+              <span class="portal-card-icon"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="8" y="10" width="32" height="28" rx="5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M16 18h16m-16 7h16m-16 7h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <span class="portal-card-body"><span class="portal-card-title">稼働報酬について</span><span class="portal-card-desc" style="display:block">5回目までと6回目以降の違い、ポスマネージの報告と計算例。</span></span>
+              <span class="portal-arrow" aria-hidden="true">›</span>
+            </button>
 
             <div class="portal-card" onclick="goToScreen('bannedpass')">
               <div class="portal-card-icon">
@@ -2468,6 +2500,49 @@
       </div>
 
       
+      <div class="screen" id="rewardGuideScreen">
+        <h2 class="section-title">稼働報酬について</h2>
+        <section class="rw-card" aria-labelledby="rw-stage-title">
+          <h3 id="rw-stage-title">1　何回目から歩合報酬になる？</h3>
+          <ol class="rw-runs" aria-label="初回研修から6回目以降まで"><li>1回目<small>初回研修</small></li><li>2回目</li><li>3回目</li><li>4回目</li><li>5回目</li><li>6回目〜<small>歩合</small></li></ol>
+          <p><strong>1〜5回目（初回研修を含む）</strong>：計上する時間を、1時間あたり1,500円で計算します。</p>
+          <p><strong>6回目以降</strong>：実際に配った部数と、その日の適用単価で歩合報酬を計算します。</p>
+        </section>
+        <section class="rw-card" aria-labelledby="rw-time-title">
+          <h3 id="rw-time-title">2　通常配布で計上する時間</h3>
+          <p>配布エリアに着いたら、ポスマネージで<strong>「開始報告」</strong>。そのエリアで配り終えたら、移動する前に<strong>「終了報告」</strong>。次のエリアに着いたら、もう一度「開始報告」をします。</p>
+          <p><strong>エリアごとに、開始報告から終了報告まで</strong>を計上します。</p>
+          <div class="rw-callout"><strong>通常配布の計上に含めない時間</strong><ul>
+            <li>事務所に着いてからの配布準備</li>
+            <li>事務所から配布先への移動</li>
+            <li>エリアから次のエリアへの移動</li>
+            <li>配布先から事務所への移動</li>
+            <li>事務所に戻ってからの対応</li>
+          </ul></div>
+          <p class="rw-note">初回研修当日の記録は、研修担当の案内に従ってください。</p>
+          <p class="rw-note"><strong>以下の時刻・部数・報酬額は、計算方法を説明するための例です。</strong></p>
+          <details><summary>計算例：1エリアを配る日</summary>
+            <ol class="rw-example"><li><span><b>13:00〜13:20</b>事務所に到着・配布準備</span><span>対象外</span></li><li><span><b>13:20〜13:40</b>事務所からAエリアへ移動</span><span>対象外</span></li><li class="rw-count"><span><b>13:40〜16:40</b>Aで開始報告から終了報告まで</span><span>3時間</span></li><li><span><b>16:40〜17:00</b>Aエリアから事務所へ移動</span><span>対象外</span></li><li><span><b>17:00〜17:15</b>帰社後の返却・報告など</span><span>対象外</span></li></ol>
+            <p class="rw-total">計上するのは3時間。3時間 × 1,500円 ＝ 4,500円</p>
+          </details>
+          <details><summary>計算例：2エリアを配る日</summary>
+            <ol class="rw-example"><li><span><b>12:40〜13:00</b>事務所に到着・配布準備</span><span>対象外</span></li><li><span><b>13:00〜13:30</b>事務所からAエリアへ移動</span><span>対象外</span></li><li class="rw-count"><span><b>13:30〜15:00</b>Aで開始報告から終了報告まで</span><span>1時間30分</span></li><li><span><b>15:00〜15:25</b>AからBへ移動</span><span>対象外</span></li><li class="rw-count"><span><b>15:25〜16:55</b>Bで開始報告から終了報告まで</span><span>1時間30分</span></li><li><span><b>16:55〜17:20</b>Bエリアから事務所へ移動</span><span>対象外</span></li><li><span><b>17:20〜17:35</b>帰社後の返却・報告など</span><span>対象外</span></li></ol>
+            <p class="rw-total">1時間30分 ＋ 1時間30分 ＝ 3時間。3時間 × 1,500円 ＝ 4,500円</p>
+          </details>
+        </section>
+        <section class="rw-card rw-piece" aria-labelledby="rw-piece-title">
+          <h3 id="rw-piece-title">3　歩合報酬は「実際に配った部数 × 適用単価」</h3>
+          <p class="rw-note"><strong>以下の部数・単価・報酬額は計算例です。</strong> 実際はその日の適用単価で計算します。</p>
+          <ol class="rw-example">
+            <li><span>Aエリアで配った部数</span><span>700部</span></li>
+            <li><span>Bエリアで配った部数</span><span>500部</span></li>
+          </ol>
+          <p class="rw-total">両方とも1部4円なら、1,200部 × 4円 ＝ 4,800円</p>
+          <p>単価が違う場合は、エリアごとに計算して足します。</p>
+          <p>Aが4円・Bが5円の例：700部 × 4円 ＋ 500部 × 5円 ＝ <strong>5,300円</strong>。</p>
+        </section>
+      </div>
+
       <div class="screen" id="bannedpassScreen">
         <h2 class="section-title">禁止物件の通過報告について</h2>
 
