@@ -2096,13 +2096,13 @@
       <div class="toc-list">
         <button class="toc-item" data-toc-screen="banned" onclick="tocGo('banned')"><span>禁止文言</span><span class="toc-arrow">›</span></button>
         <button class="toc-item" data-toc-screen="reportguide" onclick="tocGo('reportguide')"><span>開始報告・終了報告について</span><span class="toc-arrow">›</span></button>
-        <button class="toc-item" type="button" data-toc-screen="rewardGuide" onclick="tocGo('rewardGuide')"><span>稼働報酬について</span><span class="toc-arrow">›</span></button>
         <button class="toc-item" data-toc-screen="bannedpass" onclick="tocGo('bannedpass')"><span>禁止物件の通過報告について</span><span class="toc-arrow">›</span></button>
         <button class="toc-item" data-toc-screen="postingcautions" onclick="tocGo('postingcautions')"><span>投函する際の注意点</span><span class="toc-arrow">›</span></button>
         <button class="toc-item" data-toc-screen="areaaddress" onclick="tocGo('areaaddress')"><span>エリアと番地の把握</span><span class="toc-arrow">›</span></button>
         <button class="toc-item" data-toc-screen="tightdistribution" onclick="tocGo('tightdistribution')"><span>詰め配布とは</span><span class="toc-arrow">›</span></button>
         <button class="toc-item" data-toc-screen="targetproperties" onclick="tocGo('targetproperties')"><span>対象物件の例</span><span class="toc-arrow">›</span></button>
         <button class="toc-item" data-toc-screen="dailyflow" onclick="tocGo('dailyflow')"><span>1日の流れ（出勤～退勤まで）</span><span class="toc-arrow">›</span></button>
+        <button class="toc-item" type="button" data-toc-screen="rewardGuide" onclick="tocGo('rewardGuide')"><span>稼働報酬について</span><span class="toc-arrow">›</span></button>
       </div>
     </div>
 
@@ -2211,12 +2211,6 @@
               <div class="portal-arrow">›</div>
             </div>
 
-            <button type="button" class="portal-card rw-entry" onclick="goToScreen('rewardGuide')">
-              <span class="portal-card-icon"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="8" y="10" width="32" height="28" rx="5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M16 18h16m-16 7h16m-16 7h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-              <span class="portal-card-body"><span class="portal-card-title">稼働報酬について</span><span class="portal-card-desc" style="display:block">5回目までと6回目以降の違い、ポスマネージの報告と計算例。</span></span>
-              <span class="portal-arrow" aria-hidden="true">›</span>
-            </button>
-
             <div class="portal-card" onclick="goToScreen('bannedpass')">
               <div class="portal-card-icon">
                 <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -2301,6 +2295,12 @@
               </div>
               <div class="portal-arrow">›</div>
             </div>
+            <button type="button" class="portal-card rw-entry" onclick="goToScreen('rewardGuide')">
+              <span class="portal-card-icon"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="8" y="10" width="32" height="28" rx="5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M16 18h16m-16 7h16m-16 7h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <span class="portal-card-body"><span class="portal-card-title">稼働報酬について</span><span class="portal-card-desc" style="display:block">5回目までと6回目以降の違い、ポスマネージの報告と計算例。</span></span>
+              <span class="portal-arrow" aria-hidden="true">›</span>
+            </button>
+
 </div>
         </section>
 
